@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Controle de Consumo e Gastos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  style.css
+  <!-- 1) Primeiro, carregue a lib do SheetJS -->
+  xlsx.full.min.js</script>
+  <!-- 2) Depois, o seu script -->
+  script.js</script>
+</head>
+<body>
+
+<h1>Controle de Consumo e Gastos</h1>
+
+<h2>Cadastro</h2>
+
+<input type="hidden" id="id" />
+
+<label>Item</label>
+<select id="item">
+  <option value="">Selecione...</option>
+  <option>Copos Descartáveis 50ml</option>
+  <option>Copos Descartáveis 200ml</option>
+  <option>Papel</option>
+  <option>Água Mineral</option>
+  <option>Impressão</option>
+  <option>Energia Elétrica</option>
+  <option>Resíduos</option>
+  <option>Manutenção Predial</option>
+  <option>Limpeza</option>
+  <option>Vigilância</option>
+  <option>Brigada</option>
+  <option>Telefonia</option>
+  <option>Manutenção Veicular</option>
+  <option>Combustível – Gasolina</option>
+  <option>Combustível – Diesel</option>
+  <option>Combustível – Álcool</option>
+  <option>Água e Esgoto</option>
+  <option>Gás</option>
+  <option>Internet</option>
+  <option>Aluguel</option>
+  <option>Seguro</option>
+  <option>Materiais Diversos</option>
+  <option>Outros</option>
+</select>
+
+<label>Unidade</label>
+<select id="unidade">
+  <option value="">Selecione...</option>
+  <option>1</option>
+  <option>2</option>
+  <option>3</option>
+</select>
+
+<label>Ano</label>
+<select id="ano">
+  <option value="">Selecione...</option>
+  <option>2023</option>
+  <option>2024</option>
+  <option>2025</option>
+  <option>2026</option>
+</select>
+
+<label>Mês</label>
+<select id="mes">
+  <option value="">Selecione...</option>
+  <option value="1">Janeiro</option>
+  <option value="2">Fevereiro</option>
+  <option value="3">Março</option>
+  <option value="4">Abril</option>
+  <option value="5">Maio</option>
+  <option value="6">Junho</option>
+  <option value="7">Julho</option>
+  <option value="8">Agosto</option>
+  <option value="9">Setembro</option>
+  <option value="10">Outubro</option>
+  <option value="11">Novembro</option>
+  <option value="12">Dezembro</option>
+</select>
+
+<label>Consumo</label>
+<input 
+  type="number" 
+  id="consumo"
+  step="0.01"
+  min="0"
+  inputmode="decimal"
+/>
+
+<label>Tipo de Consumo</label>
+<select id="tipo_consumo">
+  <option value="">Selecione...</option>
+  <option>Quantidade</option>
+  <option>kWh</option>
+  <option>m³</option>
+  <option>Litros</option>
+  <option>Horas</option>
+  <option>Unidade</option>
+  <option>Outro</option>
+</select>
+
+<label>Gasto (R$)</label>
+<input type="number" id="gasto" step="0.01" min="0" inputmode="decimal" />
+
+<label>Tipo de Gasto</label>
+<select id="tipo_gasto">
+  <option value="">Selecione...</option>
+  <option>R$</option>
+  <option>Unidade</option>
+  <option>kWh</option>
+  <option>m³</option>
+  <option>Litros</option>
+  <option>Horas</option>
+  <option>Outro</option>
+</select>
+
+<br><br>
+
+<!-- O usuário seleciona o arquivo Excel existente (opcional).
+     Se não selecionar, o sistema cria um novo em memória -->
+<input type="file" id="arquivo" accept=".xlsx,.xls" />
+<br><br>
+
+<button onclick="salvar()">Salvar</button>
+<button onclick="atualizar()">Atualizar</button>
+<button onclick="excluir()">Excluir</button>
+
+<hr>
+
+<h2>Consulta / Listagem</h2>
+
+<table id="tabela">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Item</th>
+      <th>Unidade</th>
+      <th>Ano</th>
+      <th>Mês</th>
+      <th>Consumo</th>
+      <th>Tipo Consumo</th>
+      <th>Gasto</th>
+      <th>Tipo Gasto</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+</body>
+</html>
